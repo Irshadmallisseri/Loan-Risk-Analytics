@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: ./backend
+    container_name: loan_backend
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_PATH: /app/model/model.pkl
+      TRAIN_ON_STARTUP: "1"
+    networks:
+      - loan_net
+
+  frontend:
+    build: ./frontend
+    container_name: loan_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_BASE=http://localhost:8000
+      - CHOKIDAR_USEPOLLING=true
+    depends_on:
+      - backend
+    networks:
+      - loan_net
+
+networks:
+  loan_net:
+    driver: bridge

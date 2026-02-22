@@ -1,0 +1,30 @@
+# ============================
+# OS & Editor
+# ============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ============================
+# Environment Variables
+# ============================
+.env
+.env.*
+!.env.example
+
+# ============================
+# Docker
+# ============================
+docker-compose.override.yml
+
+# ============================
+# Logs (root level)
+# ============================
+*.log
+logs/
